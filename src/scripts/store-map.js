@@ -1,9 +1,11 @@
 // Map of the sales stall locations on /store (was js/store.js).
 // Leaflet now comes from npm instead of a CDN script tag.
 import * as L from 'leaflet';
-import markerIcon from 'leaflet/dist/images/marker-icon.png';
-import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
-import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+// `?url` makes each import a plain URL string. Without it, Astro turns image imports into
+// objects, and Leaflet can't load the marker images.
+import markerIcon from 'leaflet/dist/images/marker-icon.png?url';
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png?url';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png?url';
 
 // Point Leaflet's default marker at the bundled images (it can't find them by itself once bundled).
 delete L.Icon.Default.prototype._getIconUrl;
