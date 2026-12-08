@@ -1,0 +1,38 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Profiles from '../../components/Profiles.astro';
+import { currentExecutives } from '../../lib/people';
+
+// Each person is a Markdown file in src/content/people with `status: current_executive`.
+const people = await currentExecutives();
+---
+
+<PageLayout
+  title="Team"
+  subtitle="Passionate executives are ready to bring you exciting events"
+  description="We are entirely composed of student volunteers."
+  image="/images/banner/create-team-2026.jpg"
+  wrap={false}
+>
+  <div class="container-xl py-4">
+    <div class="row">
+      <div class="col-md">
+        <h2>Our Executive Team</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md column-flex">
+        <Profiles people={people} />
+      </div>
+    </div>
+  </div>
+  <div class="container-xl py-4">
+    <div class="row">
+      <div class="col-md">
+        <h2>Our past executives and directors</h2>
+        <p>We appreciate all former executives for their contribution to CREATE.</p>
+        <a href="/team/past-executives/" class="btn btn-primary fw-bold">Our Past Executives</a>
+      </div>
+    </div>
+  </div>
+</PageLayout>

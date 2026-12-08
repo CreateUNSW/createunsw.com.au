@@ -1,5 +1,11 @@
-_site
-.sass-cache
-.jekyll-metadata
-_archived
-_useful
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# environment / OS
+.env
+.env.*
+.DS_Store

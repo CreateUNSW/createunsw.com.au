@@ -1,0 +1,20 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import GetInvolved from '../components/GetInvolved.astro';
+import { splitSections } from '../lib/content';
+
+// Text lives in src/content/pages/contact.md
+const page = (await getEntry('pages', 'contact'))!;
+const { data: fm } = page;
+---
+
+<PageLayout
+  title={fm.title}
+  subtitle={fm.subtitle}
+  description={fm.description}
+  image={fm.image}
+  sections={splitSections(page.rendered?.html)}
+>
+  <GetInvolved />
+</PageLayout>

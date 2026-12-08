@@ -1,0 +1,10 @@
+---
+// Old PayPal return page: sends visitors on to /store.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout redirect="/store">
+  <div class="container-xl py-4">
+    <p>You aren't supposed to see this page, go back to the <a href="/store">store page</a></p>
+  </div>
+</BaseLayout>

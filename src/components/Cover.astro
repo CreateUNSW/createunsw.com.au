@@ -1,0 +1,68 @@
+---
+interface Button {
+  name?: string;
+  url?: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  image?: string;
+  categories?: string[];
+  location?: string;
+  completedate?: string;
+  /** Solid yellow button */
+  button?: Button;
+  /** Outlined button */
+  button2?: Button;
+}
+
+const { title, subtitle, image, categories = [], location, completedate, button, button2 } = Astro.props;
+---
+
+<div class="top-cover">
+  <div class="full-img-container">
+    {image && <img src={image} class="homeimg" alt={`Hero Cover Image for ${title ?? ''} page`} />}
+    <div class="gradient">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 308.3" aria-hidden="true">
+        <g>
+          <path d="M206,0a15.5,15.5,0,0,0-3.1.3H206Z"></path>
+          <path
+            d="M80,69.7l116-67A17.8,17.8,0,0,1,202.9.3H0v308H206v-.4a19.8,19.8,0,0,1-10-2.7l-116-67a19.8,19.8,0,0,1-10-17.3V87A19.8,19.8,0,0,1,80,69.7Z"
+          ></path>
+        </g>
+      </svg>
+      <div class="overlay-content">
+        <div class="container-xl">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row d-flex align-items-center">
+                <div class="col-md">
+                  {categories.length > 0 && <p class="text-warning">{categories.join(', ')}</p>}
+                  <h1 class="text-uppercase fw-bold">{title}</h1>
+                  {subtitle && <p>{subtitle}</p>}
+                  {location && <p>{location}</p>}
+                  {completedate && <p>{completedate}</p>}
+                  {
+                    button?.url && (
+                      <a href={button.url} class="btn btn-warning my-4 fw-bold">
+                        {button.name}
+                      </a>
+                    )
+                  }
+                  {
+                    button2?.url && (
+                      <a href={button2.url} class="btn btn-outline-light my-4 fw-bold">
+                        {button2.name}
+                      </a>
+                    )
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

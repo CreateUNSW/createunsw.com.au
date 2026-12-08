@@ -1,0 +1,56 @@
+---
+/**
+ * Hero cover followed by the page content in rows.
+ * (was _layouts/default-cover.html + _layouts/default-page.html)
+ *
+ * Pass `sections` (HTML strings, e.g. from splitSections()) to render each one
+ * as its own row; anything in the default slot is rendered as one more row.
+ * Set `wrap={false}` to place the slot directly under the cover with no
+ * container, for pages that lay out their own containers.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Cover from '../components/Cover.astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  image?: string;
+  categories?: string[];
+  location?: string;
+  completedate?: string;
+  button?: { name?: string; url?: string };
+  button2?: { name?: string; url?: string };
+  sections?: string[];
+  wrap?: boolean;
+  type?: 'website' | 'article';
+}
+
+const { sections = [], wrap = true, description, type, ...cover } = Astro.props;
+const hasSlot = Astro.slots.has('default');
+---
+
+<BaseLayout title={cover.title} description={description} image={cover.image} type={type}>
+  <slot name="head" slot="head" />
+  <Cover {...cover} />
+  {
+    wrap ? (
+      <div class="container-xl">
+        {sections.map((section) => (
+          <div class="row py-4">
+            <div class="col-md" set:html={section} />
+          </div>
+        ))}
+        {hasSlot && (
+          <div class="row py-4">
+            <div class="col-md">
+              <slot />
+            </div>
+          </div>
+        )}
+      </div>
+    ) : (
+      <slot />
+    )
+  }
+</BaseLayout>

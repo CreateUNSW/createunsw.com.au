@@ -1,0 +1,61 @@
+---
+/**
+ * Single kit / product page with no hero cover (was _layouts/productdetails.html).
+ * Used by the sumobots, SOLA2051 and illuminate-workshop pages.
+ */
+import BaseLayout from './BaseLayout.astro';
+import { site } from '../lib/site';
+import { formatPrice } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  price?: number | null;
+  outOfStock?: boolean | null;
+  outOfStockMessage?: string;
+}
+
+const { title, description, image, price, outOfStock, outOfStockMessage } = Astro.props;
+const hasContent = Astro.slots.has('default');
+---
+
+<BaseLayout title={title} description={description} image={image}>
+  <div>
+    <div class="alert alert-secondary">
+      <p>Our weekly Sales Stall operations are currently suspended until further notice due to the Greater Sydney lockdown.</p>
+      <p>We are also no longer doing pickups or deliveries. We aim to be up and running as soon as possible. Sorry for the inconvenience.</p>
+    </div>
+    <div class="container-xl">
+      <div class="row product-title">
+        <h1>{title}</h1>
+      </div>
+      <div class="row">
+        <div class="col-md-6 left productimg">
+          <img src={image ?? '/images/not-found.png'} alt={title} class="productimg" />
+        </div>
+        <div class="col-md-6 right">
+          <h5>Specifications / More info:</h5>
+          <div>{hasContent ? <slot /> : 'N/A'}</div>
+
+          <h5>Price:</h5>
+          <p>{formatPrice(price)} AUD</p>
+          {
+            outOfStock && (
+              <h5>
+                Item out of stock.{' '}
+                {outOfStockMessage ?? (
+                  <>
+                    Send an email to <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a> to enquire about when
+                    it will be next available
+                  </>
+                )}
+              </h5>
+            )
+          }
+        </div>
+      </div>
+      <hr class="my-4" />
+    </div>
+  </div>
+</BaseLayout>
