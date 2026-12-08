@@ -1,4 +1,4 @@
-# Builds the Astro site and publishes it to GitHub Pages.
+# Builds the Astro site and publishes it to GitHub Pages on every push to master.
 # One-time setup: repo Settings > Pages > Build and deployment > Source = "GitHub Actions".
 name: Deploy to GitHub Pages
 
@@ -23,10 +23,23 @@ jobs:
       # Set under Settings > Secrets and variables > Actions > Variables
       PUBLIC_MAPBOX_TOKEN: ${{ vars.PUBLIC_MAPBOX_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: withastro/action@v3
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build
@@ -36,4 +49,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
