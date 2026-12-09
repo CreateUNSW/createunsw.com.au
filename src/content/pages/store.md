@@ -18,7 +18,7 @@ SECTION
 
 ## Weekly Sales Store on campus
 
-This Term (T1 2026), we are running a stall at MCIC on Thursdays from 12:00pm - 1:00pm. Be sure to check out our page on Instagram, Facebook or Discord for up-to-date information.
+This Term (T3 2026), we are running a stall at MCIC on Monday & Thursdays from 12:00pm - 1:00pm. Be sure to check out our page on Instagram, Facebook or Discord for up-to-date information.
 
 SECTION
 
