@@ -451,3 +451,4 @@ your computer, check the Node version matches `.nvmrc` and that `package-lock.js
 - Add new projects and update banners or photos that look dated.
 - Merge pending Dependabot updates and check the site still builds.
 - Check the partner logos and footer links are current.
+
