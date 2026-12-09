@@ -13,10 +13,10 @@ It is important to note that since our team runs completely by university studen
 
 SECTION
 
-## UNSW Sydney exams periods in 2023
+## UNSW Sydney exams periods in 2027
 
-- 28 Apr - 11 May
-- 11 Aug – 24 Aug
-- 24 Nov – 7 Dec
+- 30 Apr – 13 May
+- 13 Aug – 26 Aug
+- 22 Nov – 17 Dec
 
 For more information, please email us at [create@createunsw.com.au](mailto:create@createunsw.com.au).
