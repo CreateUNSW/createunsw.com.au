@@ -14,7 +14,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/company/create-nsw-inc-/',
   youtube: 'https://www.youtube.com/user/createunsw/',
   discord: 'https://web.cse.unsw.edu.au/~apps/discord/create/',
-  signup: 'https://member.arc.unsw.edu.au/s/clubdetail?clubid=0016F0000371Vx5QAE',
+  signup: 'https://campus.hellorubric.com/?tab=memberships&s=12502',
   unswIlluminate: 'https://www.unswilluminate.com/',
   logo: '/images/logos/logo-color.svg',
   favicon: '/images/logos/favicon-2022.svg',
