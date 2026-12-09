@@ -73,7 +73,7 @@ The live site updates automatically: **every push to the `master` branch is buil
 
 1. Make your changes on a branch and check them with `npm run dev`.
 2. Run `npm run build` to make sure it builds.
-3. Commit, push, and open a pull request into `master` (or push to `master` directly for small text fixes, if that's how the team works).
+3. Commit, push, and open a pull request into `master`
 4. Watch the **Actions** tab on GitHub. A green tick means the new version is live; a red cross means the build failed and the old version stays up. Open the failed run to see the error.
 
 ### One-time GitHub settings
