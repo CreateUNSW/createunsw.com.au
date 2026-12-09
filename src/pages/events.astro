@@ -1,0 +1,72 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { data } from '../lib/site';
+---
+
+<PageLayout
+  title="Events"
+  subtitle="Get involved in our exciting workshops"
+  description="We run various workshops in engineering, invention and design, and collaborate on ideas and projects throughout the year."
+  image="/images/2020-CREATE-Events.jpg"
+>
+  <!-- Facebook page plugin -->
+  <div id="fb-root"></div>
+  <script is:inline async defer crossorigin="anonymous" src="https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v2.8"></script>
+
+  <div class="row">
+    <!-- Our Events -->
+    <div class="col-md">
+      <div class="row">
+        <div class="col-md">
+          <h2>Our Events</h2>
+        </div>
+      </div>
+      <div class="row row-cols-1 row-cols-lg-2">
+        {
+          data['our-events'].map((card) => (
+            <div class="col mb-4">
+              <div class="card h-100 bg-light shadow">
+                <img src={card.image} class="card-img-top" alt={card.alt ?? card.title} />
+                <div class="card-body">
+                  <h3 class="card-title">{card.title}</h3>
+                  <ul>
+                    {(card.list ?? []).map((item: string) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <!-- Upcoming events from Facebook -->
+    <div class="facebook-col">
+      <div class="row">
+        <div class="col-md">
+          <h2>Upcoming Events</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md">
+          <div
+            class="fb-page"
+            data-href="https://www.facebook.com/createUNSW"
+            data-tabs="events"
+            data-width="320"
+            data-height="400"
+            data-small-header="true"
+            data-adapt-container-width="true"
+            data-hide-cover="true"
+            data-show-facepile="false"
+          >
+            <blockquote cite="https://www.facebook.com/createUNSW" class="fb-xfbml-parse-ignore">
+              <a href="https://www.facebook.com/createUNSW">CREATE UNSW</a>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PageLayout>

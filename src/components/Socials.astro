@@ -1,0 +1,19 @@
+---
+import { site } from '../lib/site';
+
+const links = [
+  { href: site.facebook, icon: 'fa-facebook', label: 'Facebook' },
+  { href: site.instagram, icon: 'fa-instagram', label: 'Instagram' },
+  { href: site.linkedin, icon: 'fa-linkedin', label: 'LinkedIn' },
+  { href: site.youtube, icon: 'fa-youtube', label: 'YouTube' },
+  { href: site.discord, icon: 'fa-discord', label: 'Discord' },
+];
+---
+
+{
+  links.map((link) => (
+    <a href={link.href} aria-label={link.label}>
+      <i class={`fa-brands fa-width-auto ${link.icon}`} />
+    </a>
+  ))
+}

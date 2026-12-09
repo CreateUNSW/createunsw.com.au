@@ -1,0 +1,258 @@
+/*
+ * General site styles (was sass/general.scss).
+ * Written by Tsz Kin LIU, for CREATE NSW Inc. (CREATE UNSW)
+ * Assisted by Leesa Deng (Jan 2019), SCSS by Jack Robbers (Jun 2020),
+ * redesigned January 2022, converted to plain CSS December 2026.
+ * The Urbanist font is loaded with <link> tags in src/components/Head.astro.
+ */
+
+/* GENERAL */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1rem;
+  margin: 0 auto;
+}
+
+/* colour and text-decoration come from bootstrap-theme.css */
+a {
+  font-weight: bold;
+}
+
+h2,
+.h2 {
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+h3,
+.h3 {
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* Anchored sections scroll clear of the sticky header */
+@media (min-height: 85px) {
+  [id] {
+    scroll-margin-top: 85px;
+  }
+}
+
+/* ICONS */
+
+.svg-icon {
+  width: 10rem;
+  margin: auto;
+  padding: 2rem;
+}
+
+.social a {
+  font-size: 2rem;
+  padding: 0.5rem;
+}
+
+/* BUTTONS */
+
+#topBtn {
+  position: fixed;
+  bottom: 3rem;
+  right: 0;
+  z-index: 99;
+  font-size: 1.5rem;
+  border: none;
+  outline: none;
+  background-color: var(--bs-primary);
+  color: #fff;
+  opacity: 0.8;
+  cursor: pointer;
+  padding: .5rem 1.25rem;
+  border-radius: .5rem 0 0 .5rem;
+  transform: translate(100px, 0);
+  transition: var(--speed);
+}
+
+#topBtn:hover {
+  opacity: 1;
+}
+
+#topBtn.show {
+  transform: translate(0, 0);
+}
+
+@media (max-width: 767.98px) {
+  #topBtn {
+    padding: .5rem 1rem;
+    font-size: 1.25rem;
+    bottom: 6rem;
+  }
+}
+
+/* HEADER AND NAVIGATION */
+
+header .navbar .logo img {
+  height: 80px;
+  padding: 1rem 0;
+}
+
+@media (max-width: 991.98px) {
+  header .navbar .logo img {
+    height: 40px;
+    padding: 0;
+  }
+}
+
+header .nav-item .highlight {
+  color: #fff !important;
+  font-weight: bold;
+}
+
+/* COLUMNS AND CARDS */
+
+.column-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+[class*="col-"] {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.columns {
+  display: block;
+  float: left;
+  text-align: left;
+  margin: .5rem;
+}
+
+.columns img {
+  width: 100%;
+}
+
+.card {
+  transition: var(--speed);
+}
+
+.card:hover {
+  background-color: var(--card-hover) !important;
+}
+
+.hexagon-shape {
+  filter: drop-shadow(0 .5rem 1rem rgba(33, 33, 33, 0.25));
+}
+
+.fourgrids {
+  width: calc(25% - 1rem);
+}
+
+@media (max-width: 991.98px) {
+  .fourgrids {
+    width: calc(33.33% - 1rem);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .fourgrids {
+    width: calc(50% - 1rem);
+  }
+}
+
+.profile-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Facebook events column */
+.facebook-col {
+  margin: 10px 0;
+  padding: 0 15px;
+  min-width: 330px;
+}
+
+/* Media cards */
+.card-grids-media {
+  display: grid;
+  grid-gap: 20px;
+  padding: 0;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.card-grids-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 767.98px) {
+  .card-grids-media {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .card-grids-media {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grids-media img {
+    width: 30%;
+    height: auto;
+    margin: auto 1rem auto auto;
+  }
+}
+
+/* IMAGES IN MARKDOWN PAGES */
+
+.contentimg {
+  width: calc(50% - 20px);
+  text-align: center;
+  margin: .5rem;
+  display: inline-block;
+}
+
+@media (max-width: 575.98px) {
+  .contentimg {
+    width: 100%;
+    text-align: center;
+    margin: .5rem;
+  }
+}
+
+/* Markdown images with #post at the end of their URL */
+img[src*="#post"] {
+  display: block;
+  width: 100%;
+}
+
+/* FOOTER */
+
+.section-partners {
+  background-color: var(--bs-light);
+  padding: 1rem 0;
+}
+
+.section-partners img {
+  height: 60px;
+  margin: 1rem;
+}
+
+footer .footer-logo {
+  height: 50px;
+}
+
+footer a {
+  color: var(--bs-light);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #cbcbcb !important;
+}

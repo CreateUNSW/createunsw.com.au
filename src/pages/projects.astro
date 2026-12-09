@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import { site } from '../lib/site';
+import { projectPath } from '../lib/routes';
+
+// Newest first.
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const categories = [...new Set(projects.flatMap((p) => p.data.categories))].sort();
+---
+
+<PageLayout
+  title="Projects"
+  description="create starters and projects"
+  image="/images/vivid2019/20190520_CREATE_PI_BumpInDay5_ArtDesignSoftware-0039-WM.jpg"
+>
+  <div class="row">
+    <div class="col-md">
+      <h2>Student Projects</h2>
+      <p>
+        CREATE hosts their own series of projects that provide opportunities for makers across any faculty to
+        collaborate on team-based endeavours.
+      </p>
+      <div class="alert alert-primary my-2" role="alert">
+        CREATE Project Illuminate is rebranded and operated as <strong>UNSW Illuminate</strong>,
+        <a href={site.unswIlluminate}>click here to visit their website</a>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Category filter -->
+  <div class="row">
+    <div class="col-md">
+      <div id="myBtnContainer">
+        <button class="btn btn-outline-danger fw-bold my-2 me-2 active" data-filter="all">Show all</button>
+        {
+          categories.map((category) => (
+            <button class="btn btn-outline-danger fw-bold my-2 me-2" data-filter={category}>
+              {category}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="row">
+    <div class="column-flex">
+      {
+        projects.map((project) => (
+          <div class="filterDiv show shadow" data-categories={JSON.stringify(project.data.categories)}>
+            <a href={project.data.link ?? projectPath(project)}>
+              <div class="imgcontainer">
+                <img src={project.data.image} alt={project.data.title} loading="lazy" />
+                <div class="overlay">
+                  <div class="text">
+                    <p>{project.data.title}</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/project-filters.js';
+  </script>
+</PageLayout>

@@ -1,22 +1,28 @@
 {
   "name": "createunsw.com.au",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CREATE UNSW website, built with Astro.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/CreateUNSW/createunsw.com.au.git"
   },
-  "author": "",
+  "homepage": "https://www.createunsw.com.au",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/CreateUNSW/createunsw.com.au/issues"
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "homepage": "https://github.com/CreateUNSW/createunsw.com.au#readme",
   "dependencies": {
-    "include-media": "^1.4.9"
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "astro": "^7.4.14",
+    "bootstrap": "^5.3.9",
+    "js-yaml": "^5.5.1",
+    "leaflet": "^1.9.4"
   }
 }

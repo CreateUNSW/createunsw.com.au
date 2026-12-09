@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { formatDate, splitSections, excerpt } from '../../lib/content';
+import { projectSlug } from '../../lib/routes';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: projectSlug(project) }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { data: fm } = project;
+const html = project.rendered?.html;
+---
+
+<PageLayout
+  title={fm.title}
+  description={excerpt(html)}
+  image={fm.image}
+  categories={fm.categories}
+  location={fm.location}
+  completedate={fm.completedate}
+  type="article"
+>
+  <p>Written by <b>{fm.author}</b> on {formatDate(fm.date)}</p>
+  {
+    splitSections(html).map((section) => (
+      <div class="row py-4">
+        <div class="col-md" set:html={section} />
+      </div>
+    ))
+  }
+</PageLayout>

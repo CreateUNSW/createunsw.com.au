@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import { formatLongDate } from '../lib/content';
+import { mediaPath } from '../lib/routes';
+
+// Oldest first, as Jekyll listed them.
+const posts = (await getCollection('media')).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+---
+
+<PageLayout
+  title="Media"
+  subtitle="Newsletters / Announcements / Blog"
+  description="CREATE's latest newsletters, announcements and blogs."
+  image="/images/IMG_2014_08_29_15_38_10_04491.JPG"
+>
+  <div class="row">
+    <div class="col-md">
+      <p class="h5">This page is currently archived.</p>
+    </div>
+  </div>
+  <div class="card-grids-media">
+    {
+      posts.map((post) => (
+        <div class="card">
+          {post.data.image && <img src={post.data.image} alt={`Picture for - ${post.data.title}`} loading="lazy" />}
+          <div class="card-body">
+            <a href={mediaPath(post)} class="stretched-link">
+              <p class="h5 mt-0">{post.data.title}</p>
+            </a>
+            <p class="date">{formatLongDate(post.data.date)}</p>
+            <h6>
+              {post.data.categories.map((tag) => (
+                <span class="badge text-bg-light">{capitalize(tag)}</span>
+              ))}
+            </h6>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</PageLayout>

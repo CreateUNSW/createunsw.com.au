@@ -1,0 +1,44 @@
+---
+/**
+ * Every page: <head>, navigation bar, content, partners strip and footer.
+ * (was _layouts/default.html)
+ */
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import '../styles/bootstrap-theme.css';
+import '../styles/general.css';
+import '../styles/cover.css';
+import '../styles/projects.css';
+import '../styles/store.css';
+
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  redirect?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image, redirect, type } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} description={description} image={image} redirect={redirect} type={type}>
+      <slot name="head" />
+    </Head>
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

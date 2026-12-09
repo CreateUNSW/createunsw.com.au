@@ -1,0 +1,42 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Profiles from '../../components/Profiles.astro';
+import { founders, pastExecutives } from '../../lib/people';
+
+const cofounders = await founders();
+const past = await pastExecutives();
+---
+
+<PageLayout
+  title="Past Executives"
+  subtitle="We appreciate all former executives for their contribution to CREATE!"
+  description="We appreciate all former executives for their contribution to CREATE!"
+  image="/images/20181008_CREATE_AGM-0081.jpg"
+  wrap={false}
+>
+  <div class="container-xl py-4">
+    <div class="row">
+      <div class="col-md">
+        <h2>Co-Founders</h2>
+      </div>
+    </div>
+    <div class="column-flex">
+      <Profiles people={cofounders} showYear />
+    </div>
+  </div>
+  <div class="container-xl py-4">
+    <div class="row">
+      <div class="col-md">
+        <h2>Past Executives</h2>
+      </div>
+    </div>
+    <div class="column-flex">
+      <Profiles people={past} showYear />
+    </div>
+    <div class="row">
+      <div class="col-md">
+        <a href="/team/" class="btn btn-primary fw-bold">Back to Current Executives</a>
+      </div>
+    </div>
+  </div>
+</PageLayout>

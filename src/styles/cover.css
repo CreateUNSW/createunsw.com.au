@@ -1,0 +1,226 @@
+/* Home page cover and hero covers (was sass/cover-img.scss) */
+
+/* Home page cover */
+.home-cover {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  overflow: hidden;
+  position: relative;
+  background-color: rgba(1, 8, 74, 0.6);
+  transition: var(--speed);
+}
+
+.home-cover img {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+}
+
+@media (max-width: 991.98px) {
+  .home-cover,
+  .home-cover img {
+    height: 60vw;
+    min-height: 400px;
+  }
+}
+
+.home-cover .cover-filter {
+  background-color: rgba(1, 8, 74, 0.6);
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.home-cover .title-block {
+  color: #fff;
+  position: absolute;
+  z-index: 3;
+  top: 45%;
+  left: 50%;
+  min-width: 340px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-weight: bold;
+}
+
+.home-cover .title-block p {
+  margin-bottom: 0;
+}
+
+.home-cover .title-block .big-title {
+  font-size: 3rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767.98px) {
+  .home-cover .title-block .big-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Hero covers on inner pages */
+.top-cover {
+  background-color: var(--hero-cover-color);
+  position: relative;
+  width: 100%;
+  height: 400px;
+  justify-content: flex-start;
+}
+
+@media (max-width: 1280px) {
+  .top-cover {
+    height: 300px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .top-cover {
+    height: auto;
+  }
+}
+
+.top-cover .full-img-container,
+.top-cover .video-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .top-cover .full-img-container,
+  .top-cover .video-container {
+    position: relative;
+  }
+}
+
+.top-cover .full-img-container .homeimg,
+.top-cover .video-container .homeimg {
+  width: 45vw;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+.top-cover .full-img-container .homevideo,
+.top-cover .video-container .homevideo {
+  /* at least 100% wide and tall, without stretching */
+  min-width: 45vw;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.top-cover .full-img-container .homeimg,
+.top-cover .full-img-container .homevideo,
+.top-cover .video-container .homeimg,
+.top-cover .video-container .homevideo {
+  /* centre the image or video */
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(0, -50%);
+}
+
+@media (max-width: 1280px) {
+  .top-cover .full-img-container .homeimg,
+  .top-cover .full-img-container .homevideo,
+  .top-cover .video-container .homeimg,
+  .top-cover .video-container .homevideo {
+    min-width: 50%;
+    height: 100%;
+    right: 0;
+    object-fit: cover;
+    width: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .top-cover .full-img-container .homeimg,
+  .top-cover .full-img-container .homevideo,
+  .top-cover .video-container .homeimg,
+  .top-cover .video-container .homevideo {
+    transform: translate(0, 0);
+    min-width: 100%;
+    top: 0;
+    right: 0;
+    height: 300px;
+    position: relative;
+  }
+}
+
+/* Angled shape between the image and the title */
+.top-cover .gradient {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 1;
+}
+
+.top-cover .gradient svg {
+  height: 405px;
+  position: absolute;
+  left: 50%;
+  top: -5px;
+}
+
+.top-cover .gradient svg path {
+  fill: var(--hero-cover-color);
+}
+
+@media (max-width: 1280px) {
+  .top-cover .gradient svg {
+    height: 305px;
+    left: 45%;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .top-cover .gradient svg {
+    left: 40%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .top-cover .gradient svg {
+    opacity: 0;
+  }
+
+  .top-cover .gradient {
+    position: relative;
+    height: auto;
+  }
+}
+
+.top-cover .overlay-content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translate(0, -50%);
+  left: 0;
+  right: 0;
+  min-width: 300px;
+  margin: auto;
+  padding: 1rem 0;
+  box-sizing: border-box;
+  color: var(--bs-light);
+}
+
+@media (max-width: 767.98px) {
+  .top-cover .overlay-content {
+    position: relative;
+    top: 0;
+    transform: translate(0, 0);
+    text-align: center;
+    margin: auto;
+  }
+}

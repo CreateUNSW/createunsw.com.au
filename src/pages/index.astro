@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GetInvolved from '../components/GetInvolved.astro';
+import { data } from '../lib/site';
+
+const cover = {
+  image: '/images/IMG_9179.jpg',
+  subtitle: 'A student-led maker club at UNSW Sydney.',
+  button: { name: 'Learn More', url: '/#about-create' },
+};
+---
+
+<BaseLayout image={cover.image}>
+  <div class="home-cover">
+    <img src={cover.image} alt="Cover Photo" />
+    <div class="cover-filter"></div>
+    <div class="title-block">
+      <p>CREATE UNSW</p>
+      <p class="big-title">BUILD. LEARN. INSPIRE.</p>
+      <p>{cover.subtitle}</p>
+      <a href={cover.button.url} class="btn btn-lg btn-warning my-4 fw-bold">{cover.button.name}</a>
+    </div>
+  </div>
+
+  <div class="container-xl py-4" id="about-create">
+    <div class="row">
+      <div class="col-md">
+        <h2>About CREATE</h2>
+      </div>
+    </div>
+    <div class="row row-cols-1 row-cols-md-3">
+      {
+        data['home-cards'].map((card) => (
+          <div class="col mb-4">
+            <div class="card h-100 bg-light shadow">
+              <img src={card.image} class="card-img-top" alt={card.alt} />
+              <div class="card-body">
+                <h3 class="card-title">{card.title}</h3>
+                <p class="card-text">{card.description}</p>
+              </div>
+              <div class="card-footer">
+                <a href={card['btn-link']} class="btn btn-block btn-outline-primary fw-bold">
+                  {card['btn-text']}
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="container-xl py-4">
+    <GetInvolved />
+  </div>
+</BaseLayout>

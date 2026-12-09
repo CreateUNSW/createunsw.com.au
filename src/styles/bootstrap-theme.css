@@ -1,0 +1,400 @@
+/*
+ * CREATE theme for Bootstrap 5.3 (stock CSS from npm).
+ * Replaces the old Sass variable overrides in sass/main.scss:
+ *   $primary #1A237E, $secondary #666, $info #D5D7F6, $warning #FFA000,
+ *   $danger #D42128, $light #f1f1f1, $dark #212121, $border-radius .5rem,
+ *   $input-btn-padding-x 1.5rem, $link-color #283593.
+ * Values were generated with Bootstrap's own tint/shade/contrast rules.
+ */
+:root {
+  /* CREATE brand palette */
+  --create-blue-01: #01084A;
+  --create-blue-02: #1A237E;
+  --create-blue-03: #283593;
+  --create-red-01: #BC1823;
+  --create-red-02: #D42128;
+  --create-orange-01: #FF8210;
+  --create-orange-02: #FFA000;
+  --create-yellow-01: #f9bf2c;
+  --create-dark-01: #212121;
+  --create-light-01: #FFFFFF;
+  --blue-04: #D5D7F6;
+  --red-03: #E1686C;
+  --red-04: #F1A7A9;
+  --orange-03: #FFC766;
+  --orange-04: #FFECCC;
+  --yellow-02: #FBD983;
+  --yellow-03: #FDE8B5;
+  --dark-02: #666666;
+  --dark-03: #A6A6A6;
+  --light-02: #f1f1f1;
+  --hero-cover-color: #01084A;
+  --card-hover: #D5D7F6;
+  --speed: all .25s ease;
+
+  /* Bootstrap theme colours */
+  --bs-primary: #1A237E;
+  --bs-primary-rgb: 26, 35, 126;
+  --bs-primary-text-emphasis: #0a0e32;
+  --bs-primary-bg-subtle: #d1d3e5;
+  --bs-primary-border-subtle: #a3a7cb;
+  --bs-secondary: #666666;
+  --bs-secondary-rgb: 102, 102, 102;
+  --bs-secondary-text-emphasis: #292929;
+  --bs-secondary-bg-subtle: #e0e0e0;
+  --bs-secondary-border-subtle: #c2c2c2;
+  --bs-info: #D5D7F6;
+  --bs-info-rgb: 213, 215, 246;
+  --bs-info-text-emphasis: #555662;
+  --bs-info-bg-subtle: #f7f7fd;
+  --bs-info-border-subtle: #eeeffb;
+  --bs-warning: #FFA000;
+  --bs-warning-rgb: 255, 160, 0;
+  --bs-warning-text-emphasis: #664000;
+  --bs-warning-bg-subtle: #ffeccc;
+  --bs-warning-border-subtle: #ffd999;
+  --bs-danger: #D42128;
+  --bs-danger-rgb: 212, 33, 40;
+  --bs-danger-text-emphasis: #550d10;
+  --bs-danger-bg-subtle: #f6d3d4;
+  --bs-danger-border-subtle: #eea6a9;
+  --bs-light: #f1f1f1;
+  --bs-light-rgb: 241, 241, 241;
+  --bs-light-text-emphasis: #606060;
+  --bs-light-bg-subtle: #fcfcfc;
+  --bs-light-border-subtle: #f9f9f9;
+  --bs-dark: #212121;
+  --bs-dark-rgb: 33, 33, 33;
+  --bs-dark-text-emphasis: #0d0d0d;
+  --bs-dark-bg-subtle: #d3d3d3;
+  --bs-dark-border-subtle: #a6a6a6;
+
+  /* Links, corners */
+  --bs-link-color: #283593;
+  --bs-link-color-rgb: 40, 53, 147;
+  --bs-link-hover-color: #202a76;
+  --bs-link-hover-color-rgb: 32, 42, 118;
+  --bs-border-radius: .5rem;
+}
+
+/* Buttons are wider than Bootstrap's default */
+.btn { --bs-btn-padding-x: 1.5rem; }
+.btn-lg { --bs-btn-padding-x: 1rem; }
+.btn-sm { --bs-btn-padding-x: .5rem; }
+.btn-link { --bs-btn-color: var(--bs-link-color); --bs-btn-hover-color: var(--bs-link-hover-color); --bs-btn-active-color: var(--bs-link-hover-color); }
+
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #1A237E;
+  --bs-btn-border-color: #1A237E;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #161e6b;
+  --bs-btn-hover-border-color: #151c65;
+  --bs-btn-focus-shadow-rgb: 60, 68, 145;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #151c65;
+  --bs-btn-active-border-color: #141a5f;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #1A237E;
+  --bs-btn-disabled-border-color: #1A237E;
+}
+.btn-outline-primary {
+  --bs-btn-color: #1A237E;
+  --bs-btn-border-color: #1A237E;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #1A237E;
+  --bs-btn-hover-border-color: #1A237E;
+  --bs-btn-focus-shadow-rgb: 26, 35, 126;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #1A237E;
+  --bs-btn-active-border-color: #1A237E;
+  --bs-btn-disabled-color: #1A237E;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #1A237E;
+}
+.text-bg-primary { color: #ffffff !important; }
+
+.btn-secondary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #666666;
+  --bs-btn-border-color: #666666;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #575757;
+  --bs-btn-hover-border-color: #525252;
+  --bs-btn-focus-shadow-rgb: 125, 125, 125;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #525252;
+  --bs-btn-active-border-color: #4d4d4d;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #666666;
+  --bs-btn-disabled-border-color: #666666;
+}
+.btn-outline-secondary {
+  --bs-btn-color: #666666;
+  --bs-btn-border-color: #666666;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #666666;
+  --bs-btn-hover-border-color: #666666;
+  --bs-btn-focus-shadow-rgb: 102, 102, 102;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #666666;
+  --bs-btn-active-border-color: #666666;
+  --bs-btn-disabled-color: #666666;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #666666;
+}
+.text-bg-secondary { color: #ffffff !important; }
+
+.btn-info {
+  --bs-btn-color: #000000;
+  --bs-btn-bg: #D5D7F6;
+  --bs-btn-border-color: #D5D7F6;
+  --bs-btn-hover-color: #000000;
+  --bs-btn-hover-bg: #dbddf7;
+  --bs-btn-hover-border-color: #d9dbf7;
+  --bs-btn-focus-shadow-rgb: 181, 183, 209;
+  --bs-btn-active-color: #000000;
+  --bs-btn-active-bg: #dddff8;
+  --bs-btn-active-border-color: #d9dbf7;
+  --bs-btn-disabled-color: #000000;
+  --bs-btn-disabled-bg: #D5D7F6;
+  --bs-btn-disabled-border-color: #D5D7F6;
+}
+.btn-outline-info {
+  --bs-btn-color: #D5D7F6;
+  --bs-btn-border-color: #D5D7F6;
+  --bs-btn-hover-color: #000000;
+  --bs-btn-hover-bg: #D5D7F6;
+  --bs-btn-hover-border-color: #D5D7F6;
+  --bs-btn-focus-shadow-rgb: 213, 215, 246;
+  --bs-btn-active-color: #000000;
+  --bs-btn-active-bg: #D5D7F6;
+  --bs-btn-active-border-color: #D5D7F6;
+  --bs-btn-disabled-color: #D5D7F6;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #D5D7F6;
+}
+.text-bg-info { color: #000000 !important; }
+
+.btn-warning {
+  --bs-btn-color: #000000;
+  --bs-btn-bg: #FFA000;
+  --bs-btn-border-color: #FFA000;
+  --bs-btn-hover-color: #000000;
+  --bs-btn-hover-bg: #ffae26;
+  --bs-btn-hover-border-color: #ffaa1a;
+  --bs-btn-focus-shadow-rgb: 217, 136, 0;
+  --bs-btn-active-color: #000000;
+  --bs-btn-active-bg: #ffb333;
+  --bs-btn-active-border-color: #ffaa1a;
+  --bs-btn-disabled-color: #000000;
+  --bs-btn-disabled-bg: #FFA000;
+  --bs-btn-disabled-border-color: #FFA000;
+}
+.btn-outline-warning {
+  --bs-btn-color: #FFA000;
+  --bs-btn-border-color: #FFA000;
+  --bs-btn-hover-color: #000000;
+  --bs-btn-hover-bg: #FFA000;
+  --bs-btn-hover-border-color: #FFA000;
+  --bs-btn-focus-shadow-rgb: 255, 160, 0;
+  --bs-btn-active-color: #000000;
+  --bs-btn-active-bg: #FFA000;
+  --bs-btn-active-border-color: #FFA000;
+  --bs-btn-disabled-color: #FFA000;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #FFA000;
+}
+.text-bg-warning { color: #000000 !important; }
+
+.btn-danger {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #D42128;
+  --bs-btn-border-color: #D42128;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #b41c22;
+  --bs-btn-hover-border-color: #aa1a20;
+  --bs-btn-focus-shadow-rgb: 218, 66, 72;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #aa1a20;
+  --bs-btn-active-border-color: #9f191e;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #D42128;
+  --bs-btn-disabled-border-color: #D42128;
+}
+.btn-outline-danger {
+  --bs-btn-color: #D42128;
+  --bs-btn-border-color: #D42128;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #D42128;
+  --bs-btn-hover-border-color: #D42128;
+  --bs-btn-focus-shadow-rgb: 212, 33, 40;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #D42128;
+  --bs-btn-active-border-color: #D42128;
+  --bs-btn-disabled-color: #D42128;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #D42128;
+}
+.text-bg-danger { color: #ffffff !important; }
+
+.btn-light {
+  --bs-btn-color: #000000;
+  --bs-btn-bg: #f1f1f1;
+  --bs-btn-border-color: #f1f1f1;
+  --bs-btn-hover-color: #000000;
+  --bs-btn-hover-bg: #cdcdcd;
+  --bs-btn-hover-border-color: #c1c1c1;
+  --bs-btn-focus-shadow-rgb: 205, 205, 205;
+  --bs-btn-active-color: #000000;
+  --bs-btn-active-bg: #c1c1c1;
+  --bs-btn-active-border-color: #b5b5b5;
+  --bs-btn-disabled-color: #000000;
+  --bs-btn-disabled-bg: #f1f1f1;
+  --bs-btn-disabled-border-color: #f1f1f1;
+}
+.btn-outline-light {
+  --bs-btn-color: #f1f1f1;
+  --bs-btn-border-color: #f1f1f1;
+  --bs-btn-hover-color: #000000;
+  --bs-btn-hover-bg: #f1f1f1;
+  --bs-btn-hover-border-color: #f1f1f1;
+  --bs-btn-focus-shadow-rgb: 241, 241, 241;
+  --bs-btn-active-color: #000000;
+  --bs-btn-active-bg: #f1f1f1;
+  --bs-btn-active-border-color: #f1f1f1;
+  --bs-btn-disabled-color: #f1f1f1;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #f1f1f1;
+}
+.text-bg-light { color: #000000 !important; }
+
+.btn-dark {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #212121;
+  --bs-btn-border-color: #212121;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #424242;
+  --bs-btn-hover-border-color: #373737;
+  --bs-btn-focus-shadow-rgb: 66, 66, 66;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #4d4d4d;
+  --bs-btn-active-border-color: #373737;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #212121;
+  --bs-btn-disabled-border-color: #212121;
+}
+.btn-outline-dark {
+  --bs-btn-color: #212121;
+  --bs-btn-border-color: #212121;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #212121;
+  --bs-btn-hover-border-color: #212121;
+  --bs-btn-focus-shadow-rgb: 33, 33, 33;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #212121;
+  --bs-btn-active-border-color: #212121;
+  --bs-btn-disabled-color: #212121;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #212121;
+}
+.text-bg-dark { color: #ffffff !important; }
+
+/*
+ * Bootstrap 4 spacing.
+ * Bootstrap 5 changed several default sizes; these put them back to what the
+ * site used under Bootstrap 4.6 so the layout looks the same.
+ */
+
+/* Grid: 30px gutters (Bootstrap 5 uses 24px) */
+.row,
+.container, .container-fluid, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl {
+  --bs-gutter-x: 30px;
+}
+
+/* Containers stop growing at 1140px (Bootstrap 5 widens them to 1320px above 1400px) */
+@media (min-width: 1400px) {
+  .container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl {
+    max-width: 1140px;
+  }
+}
+
+/*
+ * Bootstrap 5 makes every direct child of .row full width with gutter padding.
+ * Bootstrap 4 only did that for columns, so non-column children (the Facebook
+ * events box, the project grid, product titles) go back to sizing themselves.
+ * :where() keeps this low priority so the site's own styles still apply.
+ */
+.row > :where(:not(.col):not([class*="col-"])) {
+  flex-shrink: 1;
+  width: auto;
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 0;
+}
+
+/* Navbar: 1rem side padding; the container inside has none on small screens */
+.navbar {
+  --bs-navbar-padding-x: 1rem;
+}
+@media (max-width: 991.98px) {
+  .navbar-expand-lg > .container, .navbar-expand-lg > .container-fluid, .navbar-expand-lg > .container-xl {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+@media (min-width: 992px) {
+  .navbar-expand-lg > .container, .navbar-expand-lg > .container-fluid, .navbar-expand-lg > .container-xl {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Cards: 1.25rem padding (also for .card-body used outside a .card, as on the team pages) */
+.card,
+.card-body {
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-title-spacer-y: .75rem;
+  --bs-card-cap-padding-y: .75rem;
+  --bs-card-cap-padding-x: 1.25rem;
+}
+
+/* Alerts and badges */
+.alert {
+  --bs-alert-padding-x: 1.25rem;
+  --bs-alert-padding-y: .75rem;
+}
+.badge {
+  --bs-badge-padding-x: .4em;
+  --bs-badge-padding-y: .25em;
+  --bs-badge-font-size: 75%;
+}
+
+/* Full-width block buttons (Bootstrap 4's .btn-block) */
+.btn-block {
+  display: block;
+  width: 100%;
+}
+.btn-block + .btn-block {
+  margin-top: .5rem;
+}
+
+/* Large buttons keep their smaller corner radius */
+.btn-lg {
+  --bs-btn-border-radius: .3rem;
+}
+
+/* Horizontal rules */
+hr {
+  margin: 1rem 0;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, .1);
+  opacity: 1;
+}
+
+/* Font Awesome 7 draws icons at a fixed width; these icons use their natural width as before */
+.fa-width-auto {
+  --fa-width: auto;
+  width: auto;
+}

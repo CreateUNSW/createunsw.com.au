@@ -1,0 +1,38 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import { data } from '../lib/site';
+import { splitSections } from '../lib/content';
+
+// Text lives in src/content/pages/outreach.md; the workshop cards come from src/data/outreach-events.yml
+const page = (await getEntry('pages', 'outreach'))!;
+const { data: fm } = page;
+---
+
+<PageLayout
+  title={fm.title}
+  subtitle={fm.subtitle}
+  description={fm.description}
+  image={fm.image}
+  button={{ name: fm['btn-name'], url: fm['btn-url'] }}
+  sections={splitSections(page.rendered?.html)}
+>
+  <h2>We host the following outreach program</h2>
+  <div class="row row-cols-1 row-cols-md-2">
+    {
+      data['outreach-events'].map((card) => (
+        <div class="col mb-4">
+          <div class="card h-100 shadow">
+            <img src={card.image} class="card-img-top" alt={card.alt} />
+            <div class="card-body">
+              <h3 class="card-title">{card.title}</h3>
+              {(card.description ?? []).map((item: string) => (
+                <p class="card-text">{item}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</PageLayout>

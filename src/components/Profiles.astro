@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  people: CollectionEntry<'people'>[];
+  /** Show the year next to the role (founders and past executives). */
+  showYear?: boolean;
+}
+
+const { people, showYear = false } = Astro.props;
+---
+
+{
+  people.map(({ data: person }) => (
+    <div class="columns fourgrids">
+      <img
+        src={person.image ?? '/images/people/default-avatar.jpg'}
+        alt={`profile picture of ${person.title}`}
+        class="card-img-top rounded-circle shadow profile-img"
+        loading="lazy"
+      />
+      <div class="card-body text-center">
+        <p class="h5 text-primary fw-bold">{person.title}</p>
+        <p>
+          {person.role}
+          {showYear && person.year && ` (${person.year})`}
+        </p>
+      </div>
+    </div>
+  ))
+}

@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content';
+import 'leaflet/dist/leaflet.css';
+import PageLayout from '../layouts/PageLayout.astro';
+import { splitSections } from '../lib/content';
+
+// Text lives in src/content/pages/store.md; it contains the <div id="salesmap"> the map is drawn into.
+const page = (await getEntry('pages', 'store'))!;
+const { data: fm } = page;
+---
+
+<PageLayout
+  title={fm.title}
+  subtitle={fm.subtitle}
+  description={fm.description}
+  image={fm.image}
+  button={{ name: fm['btn-name'], url: fm['btn-url'] }}
+  sections={splitSections(page.rendered?.html)}
+>
+  <Fragment slot="head">
+    <script>
+      import '../scripts/store-map.js';
+    </script>
+  </Fragment>
+</PageLayout>

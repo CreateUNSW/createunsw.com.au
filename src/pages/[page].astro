@@ -1,0 +1,51 @@
+---
+/**
+ * Stand-alone Markdown pages in src/content/pages, published at /<permalink>/
+ * (or /<file name>/). Pages with `layout: productdetails` use the kit layout;
+ * the rest get a hero cover with their text split into SECTIONs.
+ * about, contact, outreach and store have their own .astro files instead.
+ */
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import ProductLayout from '../layouts/ProductLayout.astro';
+import { splitSections } from '../lib/content';
+
+export async function getStaticPaths() {
+  const ownFiles = new Set(['about', 'contact', 'outreach', 'store']);
+  const pages = await getCollection('pages', (p) => !ownFiles.has(p.id));
+  return pages.map((page) => ({
+    params: { page: (page.data.permalink ?? page.id).replace(/^\/+|\/+$/g, '') },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { data: fm } = page;
+const { Content } = await render(page);
+const sections = splitSections(page.rendered?.html);
+---
+
+{
+  fm.layout === 'productdetails' ? (
+    <ProductLayout
+      title={fm.title}
+      description={fm.description}
+      image={fm.image}
+      price={fm.price}
+      outOfStock={fm['out-of-stock']}
+      outOfStockMessage={fm['out-of-stock-message']}
+    >
+      {page.body?.trim() ? <Content /> : null}
+    </ProductLayout>
+  ) : (
+    <PageLayout
+      title={fm.title}
+      subtitle={fm.subtitle}
+      description={fm.description}
+      image={fm.image}
+      button={{ name: fm['btn-name'], url: fm['btn-url'] }}
+      button2={{ name: fm['btn2-name'], url: fm['btn2-url'] }}
+      sections={sections}
+    />
+  )
+}
